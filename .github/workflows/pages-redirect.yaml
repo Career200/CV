@@ -1,10 +1,12 @@
-# Simple workflow for deploying static content to GitHub Pages
-name: Deploy static content to Pages
+# The site now lives on Cloudflare at https://zhukov.page.
+# GitHub Pages only serves a redirect page, so old career200.github.io/CV/ links keep working.
+name: Deploy redirect to Pages
 
 on:
   # Runs on pushes targeting the default branch
   push:
     branches: ['main']
+    paths: ['redirect/**', '.github/workflows/pages-redirect.yaml']
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -30,22 +32,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
-      - name: Set up Node
-        uses: actions/setup-node@v5
-        with:
-          node-version: lts/*
-          cache: 'npm'
-      - name: Install dependencies
-        run: npm ci
-      - name: Build
-        run: npm run build
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          # Upload dist folder
-          path: './dist'
+          # index.html + 404.html redirect to the same path on zhukov.page
+          path: './redirect'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
