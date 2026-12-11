@@ -24,7 +24,8 @@ dist-ssr
 *.sw?
 *.map
 
-# my folders
-.vscode
+.wrangler
+
+#
 temp
 review
