@@ -20,5 +20,5 @@ export default defineConfig({
     },
     react()
   ],
-  base: "/CV/"
+  base: "/"
 });
